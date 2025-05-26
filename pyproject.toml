@@ -1,0 +1,16 @@
+[project]
+name = "homesensor-hub"
+version = "0.0.1"
+description = "Lightweight hub for aggregating DIY home sensor readings"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name="Nora Bennett"}]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hshub"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

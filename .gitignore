@@ -1,0 +1,21 @@
+# local data
+.data/
+
+# random extra noise
+.vscode/
+coverage/
+notes.local.md
+.tmp/
+var/tmp/
+*.log
+*.pid
+
+# common ignores
+.idea/
+.eggs/
+node_modules/
+.cache/
+__pycache__/
+.DS_Store
+.env
+/build
