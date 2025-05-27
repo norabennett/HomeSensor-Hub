@@ -1,0 +1,16 @@
+### Health
+GET http://127.0.0.1:8787/healthz
+
+### Ingest
+POST http://127.0.0.1:8787/ingest
+Content-Type: application/json
+
+{
+  "sensor": "livingroom-d1",
+  "kind": "temp",
+  "value": 23.6
+}
+
+### Tail
+GET http://127.0.0.1:8787/tail
+
