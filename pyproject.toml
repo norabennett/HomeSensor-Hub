@@ -14,3 +14,5 @@ packages = ["src/hshub"]
 line-length = 100
 target-version = "py311"
 
+[project.scripts]
+hshub = "hshub.cli:main"
