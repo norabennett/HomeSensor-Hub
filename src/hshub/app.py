@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
 
@@ -22,12 +23,20 @@ class HubHandler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self) -> None:  # noqa: N802
-        if self.path == "/healthz":
+        p = urlparse(self.path)
+        if p.path == "/healthz":
             self._send(200, {"ok": True})
             return
-        if self.path == "/tail":
+        if p.path == "/tail":
             self._send(200, HubHandler.store.tail(50))
             return
+        if p.path == "/":
+            # serve static web page from web/
+            root = Path(__file__).resolve().parent.parent.parent / "web" / "index.html"
+            if root.exists():
+                raw = root.read_bytes()
+                self._send(200, raw, ctype="text/html; charset=utf-8")
+                return
         self._send(404, {"error": "not found"})
 
     def do_POST(self) -> None:  # noqa: N802
@@ -62,4 +71,3 @@ def run(config: HubConfig | None = None) -> None:
 
 if __name__ == "__main__":
     run()
-
