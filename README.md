@@ -22,3 +22,8 @@ This repo tracks incremental progress in small, realistic commits. The implement
 - No external services required
 - Keep modules small and composable
 
+## Quickstart
+- Serve API/UI: `python -m hshub.app`
+- CLI serve: `hshub serve --port 8787`
+- Try ingest: see `scripts/sample_requests.http`
+- Export CSV: `python scripts/export_csv.py`
